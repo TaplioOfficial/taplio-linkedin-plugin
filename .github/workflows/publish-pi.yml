@@ -1,0 +1,38 @@
+# Publishes the Pi package in pi/ to npm with a provenance attestation.
+# Run it by hand from the Actions tab once pi/package.json has the new version.
+#
+# Authentication: npm trusted publishing (OIDC) for this workflow file. Until
+# a trusted publisher is configured on the package, an NPM_TOKEN repository
+# secret (granular token, read and write on the package) is used instead.
+
+name: Publish Pi package
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    name: Publish pi/ to npm
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Check that pi/ matches the build script
+        run: |
+          node scripts/build-pi.mjs
+          git diff --exit-code -- pi
+          test -z "$(git status --porcelain -- pi)"
+
+      - name: Publish
+        working-directory: pi
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

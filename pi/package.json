@@ -1,0 +1,55 @@
+{
+  "name": "@taplio/pi-taplio-linkedin",
+  "version": "2.2.0",
+  "description": "Taplio for LinkedIn: 27 skills plus the Taplio MCP server to write, schedule and analyze LinkedIn posts, search Taplio's lead database for prospects, find inspiration, comment, like and connect through your Taplio account.",
+  "keywords": [
+    "pi-package",
+    "linkedin",
+    "taplio",
+    "mcp",
+    "skills",
+    "social-media",
+    "personal-branding"
+  ],
+  "homepage": "https://taplio.com/taplio-linkedin-mcp",
+  "bugs": {
+    "url": "https://github.com/TaplioOfficial/taplio-linkedin-plugin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TaplioOfficial/taplio-linkedin-plugin.git",
+    "directory": "pi"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Taplio",
+    "email": "support@taplio.com",
+    "url": "https://taplio.com"
+  },
+  "files": [
+    "extensions",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "image": "https://raw.githubusercontent.com/TaplioOfficial/taplio-linkedin-plugin/main/assets/icon.png"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
