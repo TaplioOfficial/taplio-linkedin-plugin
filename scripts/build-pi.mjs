@@ -22,6 +22,8 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'extensions'), { recursive: true });
 
 const shared = JSON.parse(readFileSync(join(root, 'plugin.json'), 'utf8'));
+// Gallery metadata that is not shared with the other packages.
+const piMeta = JSON.parse(readFileSync(join(root, 'scripts', 'pi-meta.json'), 'utf8'));
 const skills = readdirSync(join(root, 'skills')).filter((name) => !name.startsWith('.')).sort();
 
 const prefix = /^Run your LinkedIn from your AI agent: \d+ skills/;
@@ -69,7 +71,7 @@ const pkg = {
   pi: {
     extensions: ['./extensions'],
     skills: ['./skills'],
-    image: 'https://raw.githubusercontent.com/TaplioOfficial/taplio-linkedin-plugin/main/assets/icon.png',
+    image: piMeta.image,
   },
   peerDependencies: { '@earendil-works/pi-coding-agent': '*' },
   peerDependenciesMeta: { '@earendil-works/pi-coding-agent': { optional: true } },
