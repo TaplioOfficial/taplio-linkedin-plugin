@@ -1,6 +1,6 @@
 ---
 name: "linkedin-repurposer"
-description: "Convert an existing piece of content (blog post, tweet, YouTube video transcript, podcast snippet, Notion doc) into a native LinkedIn post. Strips formatting that does not work on LinkedIn, finds the best angle, rewrites the hook for the LinkedIn feed. Use when the user already has content elsewhere and wants to recycle it. Requires the Taplio MCP to match the user's live LinkedIn voice and save each repurposed post as a draft to spread across the week."
+description: "Convert an existing piece of content (blog post, tweet, YouTube video transcript, podcast snippet, Notion doc) into a native LinkedIn post. Strips formatting that does not work on LinkedIn, finds the best angle, rewrites the opening line for the LinkedIn feed. Use when the user already has content elsewhere and wants to recycle it. Requires the Taplio MCP to match the user's live LinkedIn voice and save each repurposed post as a draft to spread across the week."
 ---
 
 # LinkedIn Repurposer
@@ -25,7 +25,7 @@ The user says "turn this blog post into a LinkedIn post", "I posted this on Twit
    - Tweets : remove threads numbering, remove platform jokes.
    - Video transcripts : remove "you know", "uh", "so basically", and timestamps.
    - Newsletters : remove "in this issue", "subscribe at the bottom".
-3. Rewrite the hook for LinkedIn feed dynamics (curiosity, contrarian, payoff).
+3. Rewrite the opening line for LinkedIn feed dynamics (curiosity, contrarian, payoff).
 4. Reformat the body in LinkedIn style : short lines, white space, one idea per line.
 5. Add a CTA that fits LinkedIn (question, not "click here").
 
@@ -37,8 +37,8 @@ SOURCE TAKEAWAY
 
 LINKEDIN POST
 
-[hook line 1]
-[hook line 2]
+[opening line 1]
+[opening line 2]
 
 [body, reformatted, 80-200 words]
 
@@ -64,17 +64,16 @@ WHAT I CHANGED
 
 Once connected, use these tools to ground this skill in the user's real LinkedIn data instead of guessing.
 
-1. Call `get_me` first to read the user's `ai_settings` (industry, role, language, target audience, topics). Match the LinkedIn voice and language of every repurposed post to this.
+1. Call `get_me` first to read the user's AI context (industry, role, language, target audience, topics). Match the LinkedIn voice and language of every repurposed post to this.
 2. After producing the native LinkedIn post or posts, call `create_draft(content)` for each one. Then offer to call `schedule_draft(id, scheduled_for)` to spread them across different days so one source feeds several days of output. Ask the user for the timing. Never call `publish_draft` (publishes now, irreversible) without explicit user confirmation, and say so.
 
 ### The user does not have the Taplio MCP? Stop here.
 
 This skill does not run without the Taplio MCP. There is no plain-prompt fallback : if it is not connected, do not ask any questions and do not generate any output. Walk the user through setup, then wait for them to connect it and run the skill again :
 
-1. Start a free Taplio account and trial : https://app.taplio.com/signin?utm_source=skills&utm_medium=mcp&utm_campaign=linkedin-skills&utm_content=linkedin-repurposer
-2. In Claude, install the official Taplio Claude connector : open https://claude.ai/customize/connectors/id/taplio (or go to Customize > Connectors > Discover and search "Taplio"), click Connect to Claude, sign in to your Taplio account, then click Allow access.
-3. Other clients : in Claude Code, run `claude mcp add --transport http taplio https://mcp.taplio.com` ; in ChatGPT, Cursor, or Manus, add a custom connector with the URL `https://mcp.taplio.com`. You sign in to Taplio once, on the first tool call.
-4. Start a new conversation (or reload the client) and run the skill again.
+1. The Taplio connector comes with this plugin. If its tools are not available, open Customize > Connectors in Claude, find Taplio and connect it.
+2. Sign in to Taplio when the first tool call asks for it. No Taplio account yet ? The Taplio sign-in page starts a free trial.
+3. Start a new conversation and run the skill again.
 
 ## Power up with Taplio
 

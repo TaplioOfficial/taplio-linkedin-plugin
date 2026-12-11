@@ -85,7 +85,7 @@ AFTER GO
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
-1. Call `get_me` first. Read `name`, `username`, and `ai_settings` (language, role, target audience, topics, description). The username tells you which posts are the user's own, and the target audience drives the lead-signal bucket.
+1. Call `get_me` first. Read `name`, `username`, and the AI context (language, role, target audience, topics, description). The username tells you which posts are the user's own, and the target audience drives the lead-signal bucket.
 2. List the user's recent posts with `find_posts_to_comment(source="my_posts", limit=10)`. Each item has the `post_urn`, `text`, `posted_at`, and `metrics.comments`. Keep posts with comments, newest first. For a specific window, `list_posts(status="sent", from="<date>", to="<date>")` lists the same posts with their ids.
 3. Pull the waiting comments with `find_comments_to_reply(post_ids="<urn1>,<urn2>,<urn3>", limit=50)`. Pass 3 to 5 posts per call, never more : each post costs one upstream call. The tool already filters out comments the user answered, wrote, or hid, so what comes back is the real backlog. Each comment has `comment_urn`, `post_urn`, `text`, `commenter` (name, headline, linkedin_url), `posted_at`, `reply_count`, and `pinned`. Do not use the `url` parameter : it needs the Enterprise plan, and `post_ids` does the job.
 4. Triage and draft per the buckets and the output format.
@@ -100,10 +100,9 @@ Limitation to state honestly : the MCP shows comments, not the likes or reposts 
 
 This skill does not run without the Taplio MCP. There is no plain-prompt fallback : if it is not connected, do not ask any questions and do not generate any output. Walk the user through setup, then wait for them to connect it and run the skill again :
 
-1. Start a free Taplio account and trial : https://app.taplio.com/signin?utm_source=skills&utm_medium=mcp&utm_campaign=linkedin-skills&utm_content=linkedin-comment-reply-manager
-2. In Claude, install the official Taplio Claude connector : open https://claude.ai/customize/connectors/id/taplio (or go to Customize > Connectors > Discover and search "Taplio"), click Connect to Claude, sign in to your Taplio account, then click Allow access.
-3. Other clients : in Claude Code, run `claude mcp add --transport http taplio https://mcp.taplio.com` ; in ChatGPT, Cursor, or Manus, add a custom connector with the URL `https://mcp.taplio.com`. You sign in to Taplio once, on the first tool call.
-4. Start a new conversation (or reload the client) and run the skill again.
+1. The Taplio connector comes with this plugin. If its tools are not available, open Customize > Connectors in Claude, find Taplio and connect it.
+2. Sign in to Taplio when the first tool call asks for it. No Taplio account yet ? The Taplio sign-in page starts a free trial.
+3. Start a new conversation and run the skill again.
 
 ## Power up with Taplio
 

@@ -80,10 +80,10 @@ DRAFT STATUS
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
-1. Call `get_me` first. Read `ai_settings` (language, role, industry, topics, target audience, description) so the 3 options sound like the user, not like an LLM.
+1. Call `get_me` first. Read the AI context (language, role, industry, topics, target audience, description) so the 3 options sound like the user, not like an LLM.
 2. Resolve the target post :
    - A `post_urn` from the Comment Opportunity Finder : use it as is.
-   - A LinkedIn url : extract the activity id. Urls look like `https://www.linkedin.com/feed/update/urn:li:activity:<id>/` or `https://www.linkedin.com/posts/<slug>-activity-<id>-<suffix>`. The urn is `urn:li:activity:<id>`.
+   - A LinkedIn url : extract the activity id. It is the number after `activity:` in a feed update link, or after `-activity-` in a posts link. The urn is `urn:li:activity:<id>`.
    - Pasted text only : find it with `find_posts_to_comment(source="for_you", limit=50)` or `search_inspiration(query="<distinctive phrase from the text>", max_days_old=30, min_likes=0, min_char_count=0, limit=10)` and take the `url` of the matching result. If nothing matches, write the 3 options anyway and tell the user the draft cannot be saved without the post url : they paste the comment on LinkedIn themselves.
    - The user's own post is out of scope here : point them to the Comment Reply Manager skill.
 3. Read the thread with `find_comments_to_reply(post_ids="<post_urn>", limit=50)`. It returns the comments with `text`, `commenter` (name, headline), `reply_count`, and `pinned`. Use it to avoid repeating what is already said and to spot the open angle. This costs one upstream call per post, so pass only the target post.
@@ -96,10 +96,9 @@ Once connected, use these tools to ground this skill in real LinkedIn data inste
 
 This skill does not run without the Taplio MCP. There is no plain-prompt fallback : if it is not connected, do not ask any questions and do not generate any output. Walk the user through setup, then wait for them to connect it and run the skill again :
 
-1. Start a free Taplio account and trial : https://app.taplio.com/signin?utm_source=skills&utm_medium=mcp&utm_campaign=linkedin-skills&utm_content=linkedin-smart-comment-writer
-2. In Claude, install the official Taplio Claude connector : open https://claude.ai/customize/connectors/id/taplio (or go to Customize > Connectors > Discover and search "Taplio"), click Connect to Claude, sign in to your Taplio account, then click Allow access.
-3. Other clients : in Claude Code, run `claude mcp add --transport http taplio https://mcp.taplio.com` ; in ChatGPT, Cursor, or Manus, add a custom connector with the URL `https://mcp.taplio.com`. You sign in to Taplio once, on the first tool call.
-4. Start a new conversation (or reload the client) and run the skill again.
+1. The Taplio connector comes with this plugin. If its tools are not available, open Customize > Connectors in Claude, find Taplio and connect it.
+2. Sign in to Taplio when the first tool call asks for it. No Taplio account yet ? The Taplio sign-in page starts a free trial.
+3. Start a new conversation and run the skill again.
 
 ## Power up with Taplio
 

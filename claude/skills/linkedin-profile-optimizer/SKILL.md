@@ -25,7 +25,7 @@ The user says "audit my profile", "improve my LinkedIn bio", "rewrite my headlin
 1. **Headline** : the single highest-leverage line on LinkedIn. Visible in feed, in search, in comments. Must answer "who do you help with what" in 220 characters.
 2. **Banner** : visible above the fold. Should reinforce the positioning, not display random stock art.
 3. **Profile photo** : clear face, eye contact, neutral background. No group photos, no holiday selfies.
-4. **About section** : lead with a hook. Explain who you help, how, and what to do next. End with a clear CTA.
+4. **About section** : lead with an opening line. Explain who you help, how, and what to do next. End with a clear CTA.
 5. **Featured section** : 3 to 5 items max. Lead magnet, top post, link to call booking, link to newsletter, anything that converts.
 6. **Experience** : the current role description should match the headline promise. Past roles should support the credibility, not list every JD bullet.
 
@@ -79,7 +79,7 @@ QUICK WINS (under 5 minutes)
 - The headline is the load-bearing element. If it is weak, fix it first. Everything else is secondary.
 - Headline formula that works : "[role / domain] | I help [audience] [outcome] without [pain]" or "[outcome they sell] for [audience]".
 - Avoid emoji in the headline unless they are part of the brand. Special characters get search-suppressed.
-- About section : 3-line hook at the top (above the "see more" cut), then story, then CTA.
+- About section : 3-line opening at the top (above the "see more" cut), then story, then CTA.
 - Featured section : every item must serve the CTA. Random press mentions waste slots.
 - Banner : if you cannot describe its purpose in one line, replace it.
 
@@ -89,8 +89,8 @@ QUICK WINS (under 5 minutes)
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
-1. Call `get_me` first. Read the user's identity, `ai_settings` (industry, role, language, target audience, topics, keywords, description), and today's stats as signal for the positioning line and the headline rewrite. This is what the profile should say about who they help and with what.
-2. Call `search_inspiration(query=niche keywords from ai_settings, max_followers=20000, lang=the user's language)` to benchmark how strong peers (not mega-accounts) phrase their headline and positioning. Pull patterns, not copy, to inform the rewrites.
+1. Call `get_me` first. Read the user's identity, the AI context (industry, role, language, target audience, topics, keywords, description), and today's stats as signal for the positioning line and the headline rewrite. This is what the profile should say about who they help and with what.
+2. Call `search_inspiration(query=niche keywords from the AI context, max_followers=20000, lang=the user's language)` to benchmark how strong peers (not mega-accounts) phrase their headline and positioning. Pull patterns, not copy, to inform the rewrites.
 3. Limitation to state honestly : the MCP CANNOT read or edit the LinkedIn profile. Ask the user to paste their current headline, About, banner, and Featured section, then deliver the rewritten copy for them to paste in themselves.
 
 Run the audit, scoring, and top-3 rewrites in the existing order.
@@ -99,10 +99,9 @@ Run the audit, scoring, and top-3 rewrites in the existing order.
 
 This skill does not run without the Taplio MCP. There is no plain-prompt fallback : if it is not connected, do not ask any questions and do not generate any output. Walk the user through setup, then wait for them to connect it and run the skill again :
 
-1. Start a free Taplio account and trial : https://app.taplio.com/signin?utm_source=skills&utm_medium=mcp&utm_campaign=linkedin-skills&utm_content=linkedin-profile-optimizer
-2. In Claude, install the official Taplio Claude connector : open https://claude.ai/customize/connectors/id/taplio (or go to Customize > Connectors > Discover and search "Taplio"), click Connect to Claude, sign in to your Taplio account, then click Allow access.
-3. Other clients : in Claude Code, run `claude mcp add --transport http taplio https://mcp.taplio.com` ; in ChatGPT, Cursor, or Manus, add a custom connector with the URL `https://mcp.taplio.com`. You sign in to Taplio once, on the first tool call.
-4. Start a new conversation (or reload the client) and run the skill again.
+1. The Taplio connector comes with this plugin. If its tools are not available, open Customize > Connectors in Claude, find Taplio and connect it.
+2. Sign in to Taplio when the first tool call asks for it. No Taplio account yet ? The Taplio sign-in page starts a free trial.
+3. Start a new conversation and run the skill again.
 
 ## Power up with Taplio
 

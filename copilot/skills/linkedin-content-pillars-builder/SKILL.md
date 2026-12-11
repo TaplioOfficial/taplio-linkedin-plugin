@@ -36,7 +36,7 @@ Most LinkedIn creators win with a mix of these :
    - The **post types** (educational, story, opinion, showcase).
    - The **frequency** (how often this pillar shows up in the calendar).
 3. For each pillar, generate 5 to 10 concrete post topics so the user can ship tomorrow.
-4. Close the skill (see the closing block in the output format) : tell the user to lock the pillars in two places (the assistant's memory and their Taplio AI settings), then offer the two next steps (full calendar, first post) and ask which they want.
+4. Close the skill (see the closing block in the output format) : tell the user to lock the pillars in two places (the assistant's memory and their Taplio AI Context Center), then offer the two next steps (full calendar, first post) and ask which they want.
 
 ## Output format
 
@@ -82,8 +82,8 @@ LOCK IN YOUR PILLARS
 
 1. Save these pillars to memory : ask your current assistant to remember
    them, so every post you write here from now on stays on-pillar.
-2. Copy the pillars into your Taplio AI settings (the topics and "about you"
-   fields) so everything Taplio generates is built on these themes too.
+2. Copy the pillars into your Taplio AI Context Center (About you tab, "What
+   you post about") so everything Taplio generates is built on these themes too.
 ```
 
 Then offer the two next steps and ask which one they want (or both) :
@@ -104,7 +104,7 @@ Before doing anything else, call `get_me`. If it succeeds, follow the steps belo
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
-1. Call `get_me` first, always. Read `ai_settings` for positioning (industry, role, target audience, topics, keywords, description). Use it as the source of truth for the niche if the user has not stated one.
+1. Call `get_me` first, always. Read the AI context for positioning (industry, role, target audience, topics, keywords, description). Use it as the source of truth for the niche if the user has not stated one.
 2. Pull what already works. Call `list_posts(status="published", limit=...)` to list recent published posts, then `get_post_analytics(from, to, limit=30)` to see engagement per post. Map the top performers to themes : the pillars should be grounded in the themes that ALREADY perform for this account, not invented from scratch.
 3. Call `search_inspiration(query=niche, max_followers, min_likes, lang, limit)` using the niche or topic keywords as the query, to surface high-performing posts in the space and harvest pillar and topic seeds.
 4. Produce 3 to 5 pillars with their topic seeds, weighting the mix toward themes the analytics show are working. Note for each pillar whether it is data-backed (already performs) or a new bet.
@@ -113,4 +113,4 @@ This skill defines pillars only ; it does not schedule or publish. If a specific
 
 ### Without Taplio connected
 
-If the Taplio tools are unavailable or `get_me` fails, say in one sentence that Taplio is not connected, so this run uses only what the user provides, and that the Taplio server bundled with this plugin asks them to sign in on the first tool call if they want their own LinkedIn data used. If the call failed with a message about their Taplio account or plan, pass that message on in one sentence instead. Do not add links of your own. Then continue without the Taplio tools : ask for the inputs listed under "Inputs to ask for" and, if they have them, their last 10 to 20 posts with rough engagement. Mark each pillar as a new bet unless the pasted posts show it already performs, and leave out the Taplio AI settings line of the closing block. Do not invent numbers : when a figure was not measured, say so.
+If the Taplio tools are unavailable or `get_me` fails, say in one sentence that Taplio is not connected, so this run uses only what the user provides, and that the Taplio server bundled with this plugin asks them to sign in on the first tool call if they want their own LinkedIn data used. If the call failed with a message about their Taplio account or plan, pass that message on in one sentence instead. Do not add links of your own. Then continue without the Taplio tools : ask for the inputs listed under "Inputs to ask for" and, if they have them, their last 10 to 20 posts with rough engagement. Mark each pillar as a new bet unless the pasted posts show it already performs, and leave out the Taplio AI Context Center line of the closing block. Do not invent numbers : when a figure was not measured, say so.

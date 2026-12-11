@@ -1,6 +1,6 @@
 {
   "name": "@taplio/pi-taplio-linkedin",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "Taplio for LinkedIn: 27 skills plus the Taplio MCP server to write, schedule and analyze LinkedIn posts, search Taplio's lead database for prospects, find inspiration, comment, like and connect through your Taplio account.",
   "keywords": [
     "pi-package",

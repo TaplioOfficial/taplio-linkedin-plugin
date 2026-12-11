@@ -1,6 +1,6 @@
 ---
 name: "linkedin-comment-opportunity-finder"
-description: "Find the LinkedIn posts the user should comment on today to earn visibility, followers, and inbound. Pulls live candidates from the Taplio engagement feeds (the personalized selection, a curated creator feed for their niche, or a keyword search), scores each post on recency, audience overlap, engagement velocity, and topic match, and returns a prioritized list with the right comment angle for each, ready to hand to the Smart Comment Writer. Use when the user wants to grow through engagement instead of, or on top of, posting. Requires the Taplio MCP to read the feeds, the post urns, and the user's niche settings."
+description: "Find the LinkedIn posts the user should comment on today to earn visibility, followers, and inbound. Pulls live candidates from the Taplio engagement feeds (the personalized selection, a curated creator feed for their niche, or a keyword search), scores each post on recency, audience overlap, engagement velocity, and topic match, and returns a prioritized list with the right comment angle for each, ready to hand to the Smart Comment Writer. Use when the user wants to grow through engagement instead of, or on top of, posting. Requires the Taplio MCP to read the feeds, the post urns, and the user's niche."
 ---
 
 # LinkedIn Comment Opportunity Finder
@@ -86,10 +86,10 @@ DAILY HABIT
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
-1. Call `get_me` first. Read `ai_settings` (industry, role, language, target audience, topics, keywords) to define the niche, the audience-overlap filter, and the language to match. Note the user's `username` so you can recognize and drop their own posts (their posts come back with only a `profile_url` as author, ending in that username).
-2. Pull the personalized selection with `find_posts_to_comment(source="for_you", limit=25)`. Every item carries the `post_urn` a comment draft needs, plus `text`, `author` (name, headline, profile_url, sometimes `followers_count`), `posted_at`, `metrics` (likes, comments, shares), and usually `url`. When `url` is missing, build it as `https://www.linkedin.com/feed/update/<post_urn>/`.
+1. Call `get_me` first. Read the AI context (industry, role, language, target audience, topics, keywords) to define the niche, the audience-overlap filter, and the language to match. Note the user's `username` so you can recognize and drop their own posts (their posts come back with only a `profile_url` as author, ending in that username).
+2. Pull the personalized selection with `find_posts_to_comment(source="for_you", limit=25)`. Every item carries the `post_urn` a comment draft needs, plus `text`, `author` (name, headline, profile_url, sometimes `followers_count`), `posted_at`, `metrics` (likes, comments, shares), and usually `url`. When `url` is missing, build the LinkedIn feed update link from the `post_urn`.
 3. Pull one or two curated feeds. Call `list_comment_feeds` to get the feed names (each is a hand-picked set of profiles with a `profile_count`), pick the ones that match the user's industry and topics (for example "Marketing", "LinkedIn Growth", "SaaS CEOs", "Sales", or a regional feed like "FR Influencers" for a French-speaking user), then call `find_posts_to_comment(source="curated_feed", feed="<exact name>", limit=25)`. The `feed` parameter only works with `source="curated_feed"` and must match a name from `list_comment_feeds` exactly ; an unknown name errors with the valid names listed.
-4. When the user wants a specific subject, add a keyword pass with `search_inspiration(query="<keyword>", max_days_old=2, min_comments=10, min_likes=20, lang="<user language>", limit=20)`. These results carry `url`, `author` (with `followers_count`), `metrics`, and `published_at`. Derive the `post_urn` from the url : the segment `urn:li:activity:<id>` in `https://www.linkedin.com/feed/update/urn:li:activity:<id>/`. Note `max_days_old` is measured in days, so 1 or 2 is the tightest window here ; the feeds in steps 2 and 3 are fresher.
+4. When the user wants a specific subject, add a keyword pass with `search_inspiration(query="<keyword>", max_days_old=2, min_comments=10, min_likes=20, lang="<user language>", limit=20)`. These results carry `url`, `author` (with `followers_count`), `metrics`, and `published_at`. Derive the `post_urn` from the url : the segment `urn:li:activity:<id>` in the link. Note `max_days_old` is measured in days, so 1 or 2 is the tightest window here ; the feeds in steps 2 and 3 are fresher.
 5. Compute recency and velocity yourself from `posted_at` (or `published_at`) and `metrics.comments` : the MCP returns counts, not a velocity ranking.
 6. Optional thread check on the top 3 to 5 picks : `find_comments_to_reply(post_ids="<urn1>,<urn2>,<urn3>", limit=30)` returns the comments on those posts with `text`, `commenter` (name, headline), `reply_count`, and `pinned`. Read them to see which angles are taken and whether the author is answering. Each post costs one upstream call, so pass 3 to 5 urns at a time, never a whole page.
 7. Do not draft or commit anything in this skill unless the user asks. When they do, keep each pick's `post_urn` and hand off to the Smart Comment Writer skill, which saves the text with `create_comment_draft(post_urn, content)` and only schedules it through `commit_comment_draft` after the user's explicit go.
@@ -101,10 +101,9 @@ Limitations to state honestly : the personalized selection and the curated feeds
 
 This skill does not run without the Taplio MCP. There is no plain-prompt fallback : if it is not connected, do not ask any questions and do not generate any output. Walk the user through setup, then wait for them to connect it and run the skill again :
 
-1. Start a free Taplio account and trial : https://app.taplio.com/signin?utm_source=skills&utm_medium=mcp&utm_campaign=linkedin-skills&utm_content=linkedin-comment-opportunity-finder
-2. In Claude, install the official Taplio Claude connector : open https://claude.ai/customize/connectors/id/taplio (or go to Customize > Connectors > Discover and search "Taplio"), click Connect to Claude, sign in to your Taplio account, then click Allow access.
-3. Other clients : in Claude Code, run `claude mcp add --transport http taplio https://mcp.taplio.com` ; in ChatGPT, Cursor, or Manus, add a custom connector with the URL `https://mcp.taplio.com`. You sign in to Taplio once, on the first tool call.
-4. Start a new conversation (or reload the client) and run the skill again.
+1. The Taplio connector comes with this plugin. If its tools are not available, open Customize > Connectors in Claude, find Taplio and connect it.
+2. Sign in to Taplio when the first tool call asks for it. No Taplio account yet ? The Taplio sign-in page starts a free trial.
+3. Start a new conversation and run the skill again.
 
 ## Power up with Taplio
 

@@ -29,8 +29,8 @@ The user says "did my comments go out", "why did that comment fail", "is my enga
 ## Failure guide
 
 - `REPLY_FAILED` with a reason that mentions a group or restricted comments : LinkedIn refused the comment on that post. Not retryable there. Move on to another post by the same author, or join the group first.
-- `pending` for more than 24 hours : the user is outside their posting window or hit their hourly comment limit. Check the engagement settings in Taplio ; the queue drains on its own.
-- `cancelled` : blocked before posting (a setting, a limit, or the user cancelled in the app). Read `failure_reason`.
+- `pending` for more than 24 hours : the user is outside their posting window or hit their hourly comment limit. Check the engagement limits in Taplio ; the queue drains on its own.
+- `cancelled` : blocked before posting (a rule, a limit, or the user cancelled in the app). Read `failure_reason`.
 - `draft` older than 48 hours : the post it targets has probably gone quiet. Rewrite for a fresh post instead of committing late.
 - There is no delete tool for comment drafts through the MCP : a stale draft can only be edited or left as is.
 
@@ -79,7 +79,7 @@ Read : [one honest sentence]
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
 1. Call `get_me` first for identity, language, and `today` (followers, connections, profile_views).
-2. Pull the history by status with `list_comment_drafts(status="posted", limit=100)`, then the same for `pending`, `failed`, `cancelled`, and `draft`. Items come newest first with `id`, `status`, `post_urn`, `comment_id` (present = it is a reply), `content`, `created_at`, `updated_at`, `scheduled_for`, and for failures `failure_reason` and `failure_code`. Use `cursor` to page until `created_at` leaves the window. Omit `status` to get all five at once when the window is short.
+2. Pull the history by status with `list_comment_drafts(status="posted", limit=100)`, then the same for `pending`, `failed`, `cancelled`, and `draft`. Items come newest first with `id`, `status`, `post_urn`, `comment_id` (present = it is a reply), `content`, `created_at`, `updated_at`, `scheduled_for`, and for failures `failure_reason` and `failure_code`. Use `cursor` to page until `created_at` leaves the period. Omit `status` to get all five at once when the window is short.
 3. For any item the user asks about by id, `get_comment_draft(id)` returns the current status and, once live, the `comment_urn`.
 4. Pull the daily analytics for the same window with `get_analytics_overview(from="<start>", to="<end>", metrics="profile_views,followers,connections", granularity="day")` (range capped at 90 days). Compute daily follower deltas and align them with the posted-comment counts per day from step 2.
 5. When the user wants to act : `update_comment_draft(id, content)` rewrites a draft still in status `draft`, and `commit_comment_draft(id)` schedules it after the user's explicit go (status `pending`, `scheduled_for` returned ; never commit twice). Do not commit anything in this skill without that go.
@@ -89,10 +89,9 @@ Once connected, use these tools to ground this skill in real LinkedIn data inste
 
 This skill does not run without the Taplio MCP. There is no plain-prompt fallback : if it is not connected, do not ask any questions and do not generate any output. Walk the user through setup, then wait for them to connect it and run the skill again :
 
-1. Start a free Taplio account and trial : https://app.taplio.com/signin?utm_source=skills&utm_medium=mcp&utm_campaign=linkedin-skills&utm_content=linkedin-engagement-tracker
-2. In Claude, install the official Taplio Claude connector : open https://claude.ai/customize/connectors/id/taplio (or go to Customize > Connectors > Discover and search "Taplio"), click Connect to Claude, sign in to your Taplio account, then click Allow access.
-3. Other clients : in Claude Code, run `claude mcp add --transport http taplio https://mcp.taplio.com` ; in ChatGPT, Cursor, or Manus, add a custom connector with the URL `https://mcp.taplio.com`. You sign in to Taplio once, on the first tool call.
-4. Start a new conversation (or reload the client) and run the skill again.
+1. The Taplio connector comes with this plugin. If its tools are not available, open Customize > Connectors in Claude, find Taplio and connect it.
+2. Sign in to Taplio when the first tool call asks for it. No Taplio account yet ? The Taplio sign-in page starts a free trial.
+3. Start a new conversation and run the skill again.
 
 ## Power up with Taplio
 

@@ -13,7 +13,7 @@ The user says "they accepted, now what", "write the follow-up DM", "first messag
 
 ## Inputs to ask for (only if missing)
 
-1. The new connection : name, role, company, or a lead from the Warm Lead Finder or the Connection Request Hook.
+1. The new connection : name, role, company, or a lead from the Warm Lead Finder.
 2. How the connection happened (their comment on the user's post, the user's comment on theirs, an event, cold).
 3. The desired outcome :
    - **Build relationship** (default : slow burn, no agenda).
@@ -83,7 +83,7 @@ WHAT NOT TO DO
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
-1. Call `get_me` first. Read `ai_settings` (industry, role, language, target audience, topics, description) so the DM matches the user's voice and language.
+1. Call `get_me` first. Read the AI context (industry, role, language, target audience, topics, description) so the DM matches the user's voice and language.
 2. If the connection started from **their comment on the user's post**, pull the exact words : `find_posts_to_comment(source="my_posts", limit=10)` for the recent posts, then `find_comments_to_reply(post_ids="<3 to 5 urns>", limit=100)`. Match the person on `commenter.name` or `commenter.linkedin_url`, read their `text`, and use it as the reference. Only comments the user has not answered yet come back ; if they already replied, ask for the comment.
 3. If it started from **the user's comment on their post**, recall it with `list_comment_drafts(status="posted", limit=50)` : the `content` the user posted and the `post_urn` it went under. Reference that exchange.
 4. If the user wants to mention **something the person published recently**, try `search_inspiration(query="<their name or a distinctive topic>", max_days_old=30, min_likes=0, min_char_count=0, limit=10)` and match on `author.name`. If nothing matches, ask the user to paste the post.
@@ -94,10 +94,9 @@ Once connected, use these tools to ground this skill in real LinkedIn data inste
 
 This skill does not run without the Taplio MCP. There is no plain-prompt fallback : if it is not connected, do not ask any questions and do not generate any output. Walk the user through setup, then wait for them to connect it and run the skill again :
 
-1. Start a free Taplio account and trial : https://app.taplio.com/signin?utm_source=skills&utm_medium=mcp&utm_campaign=linkedin-skills&utm_content=linkedin-dm-opener
-2. In Claude, install the official Taplio Claude connector : open https://claude.ai/customize/connectors/id/taplio (or go to Customize > Connectors > Discover and search "Taplio"), click Connect to Claude, sign in to your Taplio account, then click Allow access.
-3. Other clients : in Claude Code, run `claude mcp add --transport http taplio https://mcp.taplio.com` ; in ChatGPT, Cursor, or Manus, add a custom connector with the URL `https://mcp.taplio.com`. You sign in to Taplio once, on the first tool call.
-4. Start a new conversation (or reload the client) and run the skill again.
+1. The Taplio connector comes with this plugin. If its tools are not available, open Customize > Connectors in Claude, find Taplio and connect it.
+2. Sign in to Taplio when the first tool call asks for it. No Taplio account yet ? The Taplio sign-in page starts a free trial.
+3. Start a new conversation and run the skill again.
 
 ## Power up with Taplio
 

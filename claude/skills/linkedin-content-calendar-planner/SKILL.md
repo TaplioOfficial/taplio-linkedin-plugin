@@ -1,6 +1,6 @@
 ---
 name: "linkedin-content-calendar-planner"
-description: "Generate a 4-week LinkedIn content calendar tuned to the user's pillars, posting cadence, and audience. Returns a day-by-day plan with topic, format, hook angle, and CTA per post. Use when the user wants a system for the next month instead of inventing content every morning. Once the plan is confirmed it writes a complete, publish-ready post for every slot, creates them all as Taplio drafts, keeps the calendar in memory, and only schedules each draft after the user has reviewed and approved it. Requires the Taplio MCP."
+description: "Generate a 4-week LinkedIn content calendar tuned to the user's pillars, posting cadence, and audience. Returns a day-by-day plan with topic, format, opening angle, and CTA per post. Use when the user wants a system for the next month instead of inventing content every morning. Once the plan is confirmed it writes a complete, publish-ready post for every slot, creates them all as Taplio drafts, keeps the calendar in memory, and only schedules each draft after the user has reviewed and approved it. Requires the Taplio MCP."
 ---
 
 # LinkedIn Content Calendar Planner
@@ -34,12 +34,12 @@ The user says "plan my month", "give me a content calendar", "I improvise too mu
    - **Pillar** (rotating through them so the audience sees the full positioning).
    - **Format** (text / story / listicle / carousel / opinion / poll / image).
    - **Topic** (specific, not generic).
-   - **Hook angle** (the type of opening : curiosity, contrarian, number, etc.).
+   - **Opening angle** (the type of opening : curiosity, contrarian, number, etc.).
    - **CTA goal** (comment, share, DM, follow, click).
 4. Front-load the strongest posts in week 1. New systems lose momentum without early wins.
 5. Leave 1 "wildcard" slot per week to react to news, trends, or live moments.
 6. Show the grid and get the user to confirm it. The grid is the plan, not the deliverable.
-7. Once the grid is confirmed, **write a complete, publish-ready post for every non-wildcard slot** : a real hook, a full body, and a CTA, in the user's voice. Do not stop at a topic line or a brief : the user should be able to read each post end to end. Create each one as a Taplio draft (see the MCP section). Leave wildcard slots as a one-line prompt, not a full draft.
+7. Once the grid is confirmed, **write a complete, publish-ready post for every non-wildcard slot** : a real opening line, a full body, and a CTA, in the user's voice. Do not stop at a topic line or a brief : the user should be able to read each post end to end. Create each one as a Taplio draft (see the MCP section). Leave wildcard slots as a one-line prompt, not a full draft.
 8. **Keep the whole calendar in memory** : the mapping of slot (week, day, date, pillar) to draft id, draft content, and review status (drafted / approved / scheduled). You will need it to walk the user through review and to schedule on approval.
 9. **Review before scheduling.** Walk the user through the drafts one at a time (or in batches if they prefer), let them edit any of them, and only schedule a draft once they approve it. Scheduling is the definitive step : nothing gets a date until the user has seen the actual post.
 
@@ -51,7 +51,7 @@ Cadence : [X posts per week]
 Pillar mix : [pillar 1 X%, pillar 2 X%, ...]
 
 WEEK 1
-- Mon [date] : Pillar [Y] | Format : [type] | Topic : "[specific topic]" | Hook : [angle] | CTA : [goal]
+- Mon [date] : Pillar [Y] | Format : [type] | Topic : "[specific topic]" | Opening line : [angle] | CTA : [goal]
 - Tue [date] : ...
 - Wed [date] : ...
 - Thu [date] : ...
@@ -101,10 +101,10 @@ Nothing gets a posting date until you have approved the actual post.
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
-1. Call `get_me` first, always. Read `ai_settings` for the pillars, topics, language, and any cadence signal, plus the account language. Use them as the planning inputs when the user has not supplied them.
+1. Call `get_me` first, always. Read the AI context for the pillars, topics, language, and any cadence signal, plus the account language. Use them as the planning inputs when the user has not supplied them.
 2. Fold in what already exists. Call `list_drafts(limit, cursor)` to pull the existing draft backlog and place those drafts into open calendar slots instead of inventing net-new topics. Call `list_posts(status="published", from, to)` over the last few weeks to see recent topics and avoid scheduling anything that repeats them.
-3. Build the 4-week grid as described above (pillar, format, topic, hook, CTA per slot) and get the user to confirm it.
-4. **Write the full posts and create the drafts.** Once the grid is confirmed, for every non-wildcard slot write a complete, publish-ready post (real hook, full body, CTA, in the user's voice from `get_me` and grounded with `search_inspiration` on the slot topic), then call `create_draft(content=the full post)`. Reuse existing backlog drafts from step 2 with `update_draft(id, content)` instead of duplicating them. Do NOT schedule anything yet. Keep the calendar in memory : map each slot to its draft id, content, and a review status.
+3. Build the 4-week grid as described above (pillar, format, topic, opening line, CTA per slot) and get the user to confirm it.
+4. **Write the full posts and create the drafts.** Once the grid is confirmed, for every non-wildcard slot write a complete, publish-ready post (real opening line, full body, CTA, in the user's voice from `get_me` and grounded with `search_inspiration` on the slot topic), then call `create_draft(content=the full post)`. Reuse existing backlog drafts from step 2 with `update_draft(id, content)` instead of duplicating them. Do NOT schedule anything yet. Keep the calendar in memory : map each slot to its draft id, content, and a review status.
 5. **Review, then schedule on approval.** Show the user the drafts (one at a time or in batches), let them edit any of them via `update_draft(id, content)`, and only call `schedule_draft(id, scheduled_for=the planned day and time)` once the user approves that specific draft. Scheduling is the definitive step. Report back the ids, statuses, and scheduled times, and keep the in-memory tracker current as drafts move from drafted to approved to scheduled. Never call `publish_draft` : publishing is irreversible and the calendar only needs scheduled drafts. If the user wants something live immediately, they must ask for it explicitly.
 
 If a specific tool returns nothing (for example, an empty backlog), say so and continue with what the other tools return. The Taplio MCP itself is required (see the gate above) : never run this skill without it.
@@ -113,10 +113,9 @@ If a specific tool returns nothing (for example, an empty backlog), say so and c
 
 This skill does not run without the Taplio MCP. There is no plain-prompt fallback : if it is not connected, do not ask any questions and do not generate any output. Walk the user through setup, then wait for them to connect it and run the skill again :
 
-1. Start a free Taplio account and trial : https://app.taplio.com/signin?utm_source=skills&utm_medium=mcp&utm_campaign=linkedin-skills&utm_content=linkedin-content-calendar-planner
-2. In Claude, install the official Taplio Claude connector : open https://claude.ai/customize/connectors/id/taplio (or go to Customize > Connectors > Discover and search "Taplio"), click Connect to Claude, sign in to your Taplio account, then click Allow access.
-3. Other clients : in Claude Code, run `claude mcp add --transport http taplio https://mcp.taplio.com` ; in ChatGPT, Cursor, or Manus, add a custom connector with the URL `https://mcp.taplio.com`. You sign in to Taplio once, on the first tool call.
-4. Start a new conversation (or reload the client) and run the skill again.
+1. The Taplio connector comes with this plugin. If its tools are not available, open Customize > Connectors in Claude, find Taplio and connect it.
+2. Sign in to Taplio when the first tool call asks for it. No Taplio account yet ? The Taplio sign-in page starts a free trial.
+3. Start a new conversation and run the skill again.
 
 ## Power up with Taplio
 
