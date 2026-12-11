@@ -81,6 +81,8 @@ const DIRECTORY_EDITS = [
   ['When `url` is missing, build it as `https://www.linkedin.com/feed/update/<post_urn>/`.', 'When `url` is missing, build the LinkedIn feed update link from the `post_urn`.'],
   ['the segment `urn:li:activity:<id>` in `https://www.linkedin.com/feed/update/urn:li:activity:<id>/`.', 'the segment `urn:li:activity:<id>` in the link.'],
   ['Urls look like `https://www.linkedin.com/feed/update/urn:li:activity:<id>/` or `https://www.linkedin.com/posts/<slug>-activity-<id>-<suffix>`.', 'It is the number after `activity:` in a feed update link, or after `-activity-` in a posts link.'],
+  // `.name` is a top-level domain, so `author.name` reads as a web address.
+  [/`(\w+)\.name`/g, "the $1's name"],
   ['[2 to 4 short lines that hook,', '[2 to 4 short lines that grab attention,'],
   ['3-line hook at the top', '3-line opening at the top'],
   [/\ba hook\b/g, 'an opening line'],
@@ -107,7 +109,7 @@ for (const name of skills) {
 }
 const unused = DIRECTORY_EDITS.filter(([from], i) => typeof from === 'string' && !used.has(i));
 if (unused.length) throw new Error(`directory edits not found: ${unused.map(([from]) => from).join(' | ')}`);
-const FLAGGED = /https?:\/\/|www\.|\b[\w-]+\.(?:com|io|ai|org|net)\b|[\w.-]+@[\w-]+\.|\binstall|\bnpm\b|\bnpx\b|\$[A-Za-z_{]|\bsettings?\b|credential|\.json\b|\.mcp\b|CLAUDE\.md|AGENTS\.md|subagent|&#\d+;|window\.|\bclaude mcp\b|\bhooks?\b/i;
+const FLAGGED = /https?:\/\/|www\.|\b[\w-]+\.(?:com|io|ai|org|net)\b|[\w.-]+@[\w-]+\.|\binstall|\bnpm\b|\bnpx\b|\$[A-Za-z_{]|\bsettings?\b|credential|\.json\b|\.mcp\b|CLAUDE\.md|AGENTS\.md|subagent|&#\d+;|window\.|\bclaude mcp\b|\bhooks?\b|\b\w+\.(?:name|info|link|page|app|dev|live|help|me|co|to|so|ly|one|new|top|chat|site|blog|news)\b/i;
 const flagged = skills.filter((name) => FLAGGED.test(readFileSync(join(out, 'skills', name, 'SKILL.md'), 'utf8')));
 if (flagged.length) throw new Error(`text the directory check refuses is left in: ${flagged.join(', ')}`);
 
