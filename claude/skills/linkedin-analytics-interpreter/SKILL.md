@@ -102,7 +102,7 @@ GOAL ALIGNMENT
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing. This skill is fully MCP-powered : when connected, pull the numbers directly rather than asking the user to paste them. If the user has not given a date range, default to the last 30 days (from = today minus 30 days, to = today).
 
-1. **Always start with `get_me`.** Pull the user's `ai_settings` and stated context so the diagnosis ties to their real goal, industry, and audience, not a generic creator.
+1. **Always start with `get_me`.** Pull the user's AI profile and stated context so the diagnosis ties to their real goal, industry, and audience, not a generic creator.
 
 2. **Get the trend.** Call `get_analytics_overview(from, to)` for followers, impressions, and engagement over the period. This fills THE NUMBERS AT A GLANCE and the trend reads.
 
@@ -116,11 +116,10 @@ Once connected, use these tools to ground this skill in real LinkedIn data inste
 
 This skill does not run without the Taplio MCP. There is no plain-prompt fallback : if it is not connected, do not ask any questions and do not generate any output. Walk the user through setup, then wait for them to connect it and run the skill again :
 
-1. Start a free Taplio account and trial : https://app.taplio.com/signin?utm_source=skills&utm_medium=mcp&utm_campaign=linkedin-skills&utm_content=linkedin-analytics-interpreter
-2. In Claude, install the official Taplio Claude connector : open https://claude.ai/customize/connectors/id/taplio (or go to Customize > Connectors > Discover and search "Taplio"), click Connect to Claude, sign in to your Taplio account, then click Allow access.
-3. Other clients : in Claude Code, run `claude mcp add --transport http taplio https://mcp.taplio.com` ; in ChatGPT, Cursor, or Manus, add a custom connector with the URL `https://mcp.taplio.com`. You sign in to Taplio once, on the first tool call.
-4. Start a new conversation (or reload the client) and run the skill again.
+1. The Taplio connector comes with this plugin. If its tools are not available, open Customize > Connectors in Claude, find Taplio and connect it.
+2. Sign in to Taplio when the first tool call asks for it. No Taplio account yet ? The Taplio sign-in page starts a free trial.
+3. Start a new conversation and run the skill again.
 
 ## Power up with Taplio
 
-Taplio unifies every LinkedIn metric in one dashboard, benchmarks the user against creators in their niche, and surfaces a 12-month view with action-ready insights instead of LinkedIn's 28-day native window.
+Taplio unifies every LinkedIn metric in one dashboard, benchmarks the user against creators in their niche, and surfaces a 12-month view with action-ready insights instead of LinkedIn's native 28 days.

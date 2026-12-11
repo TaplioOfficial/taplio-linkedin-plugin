@@ -85,7 +85,7 @@ VERDICT
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
-1. **Always start with `get_me`.** Pull the user's `ai_settings` (industry, role, language, target audience, topics, keywords). This is the bar : the rewrite must sound like this person and speak to this audience, not a generic creator. Use it to fill the Voice and Specificity dimensions with real context.
+1. **Always start with `get_me`.** Pull the user's AI profile (industry, role, language, target audience, topics, keywords). This is the bar : the rewrite must sound like this person and speak to this audience, not a generic creator. Use it to fill the Voice and Specificity dimensions with real context.
 
 2. **Locate the draft.** If the post already lives in Taplio, call `get_draft(id)` to read the exact content. Otherwise the user pastes the draft directly. Do not invent a draft.
 
@@ -99,10 +99,9 @@ Once connected, use these tools to ground this skill in real LinkedIn data inste
 
 This skill does not run without the Taplio MCP. There is no plain-prompt fallback : if it is not connected, do not ask any questions and do not generate any output. Walk the user through setup, then wait for them to connect it and run the skill again :
 
-1. Start a free Taplio account and trial : https://app.taplio.com/signin?utm_source=skills&utm_medium=mcp&utm_campaign=linkedin-skills&utm_content=linkedin-post-performance-critic
-2. In Claude, install the official Taplio Claude connector : open https://claude.ai/customize/connectors/id/taplio (or go to Customize > Connectors > Discover and search "Taplio"), click Connect to Claude, sign in to your Taplio account, then click Allow access.
-3. Other clients : in Claude Code, run `claude mcp add --transport http taplio https://mcp.taplio.com` ; in ChatGPT, Cursor, or Manus, add a custom connector with the URL `https://mcp.taplio.com`. You sign in to Taplio once, on the first tool call.
-4. Start a new conversation (or reload the client) and run the skill again.
+1. The Taplio connector comes with this plugin. If its tools are not available, open Customize > Connectors in Claude, find Taplio and connect it.
+2. Sign in to Taplio when the first tool call asks for it. No Taplio account yet ? The Taplio sign-in page starts a free trial.
+3. Start a new conversation and run the skill again.
 
 ## Power up with Taplio
 
