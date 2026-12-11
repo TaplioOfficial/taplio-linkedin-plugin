@@ -31,6 +31,21 @@ const SKILL_EDITS = [
   ['linkedin-dm-opener', 'or a lead from the Warm Lead Finder or the Connection Request Hook.', 'or a lead from the Warm Lead Finder.'],
   ['linkedin-warm-lead-finder', 'Hand the exact comment to the Connection Request Hook skill as the specific reference.', 'Write the connection note yourself, with the exact comment as the specific reference.'],
   ['linkedin-warm-lead-finder', 'Hand-offs : the Connection Request Hook skill writes the 300-character invite using', "Hand-offs : write the 300-character invite yourself, using"],
+  // Directory policy: a plugin must not change Claude's behavior across
+  // sessions, so the Claude package keeps lists in Taplio or the user's notes
+  // rather than in the assistant's memory.
+  ['linkedin-daily-engagement-routine', '## Inputs to ask for (only if missing, and remember them for next time)', '## Inputs to ask for (only if missing)'],
+  ['linkedin-content-pillars-builder', "lock the pillars in two places (the assistant's memory and their Taplio AI Context Center)", 'lock the pillars in their Taplio AI Context Center'],
+  ['linkedin-content-pillars-builder', '1. Save these pillars to memory : ask your current assistant to remember\n   them, so every post you write here from now on stays on-pillar.\n2. Copy the pillars into your Taplio AI Context Center (About you tab, "What\n   you post about")', 'Copy the pillars into your Taplio AI Context Center (About you tab, "What\nyou post about")'],
+  ['linkedin-comment-opportunity-finder', "Use the Engagement Watchlist Builder skill to build one and keep it in the assistant's memory.", 'Use the Engagement Watchlist Builder skill to build one, then save it as a custom list in Taplio Engage.'],
+  ['linkedin-engagement-watchlist-builder', '[assistant memory or notes, see below]', "[the user's notes or a custom list in Taplio Engage, see below]"],
+  ['linkedin-engagement-watchlist-builder', "Tell the user to save the watchlist in the assistant's memory or notes, and that", 'Tell the user to save the watchlist in their own notes, and that'],
+  ['linkedin-engagement-watchlist-builder', 'No names from memory.', 'No names from your own recall.'],
+  ['linkedin-content-calendar-planner', '**Keep the whole calendar in memory**', '**Keep track of the whole calendar in this conversation**'],
+  ['linkedin-content-calendar-planner', '(keep it updated in memory as the user reviews)', '(keep it updated in this conversation as the user reviews)'],
+  ['linkedin-content-calendar-planner', 'keeps the calendar in memory,', 'tracks the calendar in the conversation,'],
+  ['linkedin-content-calendar-planner', 'Keep the calendar in memory :', 'Track the calendar in this conversation :'],
+  ['linkedin-content-calendar-planner', 'keep the in-memory tracker current', 'keep the tracker current'],
 ];
 
 const manifest = JSON.parse(readFileSync(join(root, '.claude-plugin', 'plugin.json'), 'utf8'));
@@ -109,7 +124,7 @@ for (const name of skills) {
 }
 const unused = DIRECTORY_EDITS.filter(([from], i) => typeof from === 'string' && !used.has(i));
 if (unused.length) throw new Error(`directory edits not found: ${unused.map(([from]) => from).join(' | ')}`);
-const FLAGGED = /https?:\/\/|www\.|\b[\w-]+\.(?:com|io|ai|org|net)\b|[\w.-]+@[\w-]+\.|\binstall|\bnpm\b|\bnpx\b|\$[A-Za-z_{]|\bsettings?\b|credential|\.json\b|\.mcp\b|CLAUDE\.md|AGENTS\.md|subagent|&#\d+;|window\.|\bclaude mcp\b|\bhooks?\b|\b\w+\.(?:name|info|link|page|app|dev|live|help|me|co|to|so|ly|one|new|top|chat|site|blog|news)\b/i;
+const FLAGGED = /https?:\/\/|www\.|\b[\w-]+\.(?:com|io|ai|org|net)\b|[\w.-]+@[\w-]+\.|\binstall|\bnpm\b|\bnpx\b|\$[A-Za-z_{]|\bsettings?\b|credential|\.json\b|\.mcp\b|CLAUDE\.md|AGENTS\.md|subagent|&#\d+;|window\.|\bclaude mcp\b|\bhooks?\b|\b\w+\.(?:name|info|link|page|app|dev|live|help|me|co|to|so|ly|one|new|top|chat|site|blog|news)\b|\bmemory\b|\bremember\b/i;
 const flagged = skills.filter((name) => FLAGGED.test(readFileSync(join(out, 'skills', name, 'SKILL.md'), 'utf8')));
 if (flagged.length) throw new Error(`text the directory check refuses is left in: ${flagged.join(', ')}`);
 
@@ -125,6 +140,8 @@ ${manifest.description}
 
 - The ${skills.length} skills.
 - The Taplio connector, which comes with the plugin. Sign in to Taplio in the browser on the first tool call.
+
+The skills are instructions only: they run no code, and the only service they use is the Taplio connector, which reads the user's Taplio data (profile, posts, analytics, comments, feeds) and acts on their LinkedIn account through Taplio (drafts, scheduled posts, comments, likes).
 
 ## Promotion of Taplio
 

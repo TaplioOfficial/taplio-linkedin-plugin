@@ -95,7 +95,7 @@ Once connected, use these tools to ground this skill in real LinkedIn data inste
 7. Do not draft or commit anything in this skill unless the user asks. When they do, keep each pick's `post_urn` and hand off to the Smart Comment Writer skill, which saves the text with `create_comment_draft(post_urn, content)` and only schedules it through `commit_comment_draft` after the user's explicit go.
 8. Optional like, only on the user's explicit go for each post : `like_post(post_urn)` queues a like on a pick, a light first touch before or alongside the comment (Growth plan or above ; a lower plan answers `insufficient_plan`). The like is not sent during the call : it joins the account's send queue, so quote `scheduled_for` and never say it is done. Asking again for the same post returns the same pending like. Confirm later with `get_post_like(post_urn)`, passing back the urn the response gave you. A like never replaces the comment.
 
-Limitations to state honestly : the personalized selection and the curated feeds are picked by Taplio, not by the user's own LinkedIn feed, and the MCP cannot save a custom creator list. Use the Engagement Watchlist Builder skill to build one and keep it in the assistant's memory.
+Limitations to state honestly : the personalized selection and the curated feeds are picked by Taplio, not by the user's own LinkedIn feed, and the MCP cannot save a custom creator list. Use the Engagement Watchlist Builder skill to build one, then save it as a custom list in Taplio Engage.
 
 ### The user does not have the Taplio MCP? Stop here.
 

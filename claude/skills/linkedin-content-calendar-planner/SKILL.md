@@ -1,6 +1,6 @@
 ---
 name: "linkedin-content-calendar-planner"
-description: "Generate a 4-week LinkedIn content calendar tuned to the user's pillars, posting cadence, and audience. Returns a day-by-day plan with topic, format, opening angle, and CTA per post. Use when the user wants a system for the next month instead of inventing content every morning. Once the plan is confirmed it writes a complete, publish-ready post for every slot, creates them all as Taplio drafts, keeps the calendar in memory, and only schedules each draft after the user has reviewed and approved it. Requires the Taplio MCP."
+description: "Generate a 4-week LinkedIn content calendar tuned to the user's pillars, posting cadence, and audience. Returns a day-by-day plan with topic, format, opening angle, and CTA per post. Use when the user wants a system for the next month instead of inventing content every morning. Once the plan is confirmed it writes a complete, publish-ready post for every slot, creates them all as Taplio drafts, tracks the calendar in the conversation, and only schedules each draft after the user has reviewed and approved it. Requires the Taplio MCP."
 ---
 
 # LinkedIn Content Calendar Planner
@@ -40,7 +40,7 @@ The user says "plan my month", "give me a content calendar", "I improvise too mu
 5. Leave 1 "wildcard" slot per week to react to news, trends, or live moments.
 6. Show the grid and get the user to confirm it. The grid is the plan, not the deliverable.
 7. Once the grid is confirmed, **write a complete, publish-ready post for every non-wildcard slot** : a real opening line, a full body, and a CTA, in the user's voice. Do not stop at a topic line or a brief : the user should be able to read each post end to end. Create each one as a Taplio draft (see the MCP section). Leave wildcard slots as a one-line prompt, not a full draft.
-8. **Keep the whole calendar in memory** : the mapping of slot (week, day, date, pillar) to draft id, draft content, and review status (drafted / approved / scheduled). You will need it to walk the user through review and to schedule on approval.
+8. **Keep track of the whole calendar in this conversation** : the mapping of slot (week, day, date, pillar) to draft id, draft content, and review status (drafted / approved / scheduled). You will need it to walk the user through review and to schedule on approval.
 9. **Review before scheduling.** Walk the user through the drafts one at a time (or in batches if they prefer), let them edit any of them, and only schedule a draft once they approve it. Scheduling is the definitive step : nothing gets a date until the user has seen the actual post.
 
 ## Output format
@@ -73,7 +73,7 @@ KEY RULES TO STICK TO THE PLAN
 4. Review at end of month : which post over-performed, which under-performed, which pillar is winning.
 ```
 
-Then, once the grid is confirmed, write the full posts and create the drafts, and show this review tracker (keep it updated in memory as the user reviews) :
+Then, once the grid is confirmed, write the full posts and create the drafts, and show this review tracker (keep it updated in this conversation as the user reviews) :
 
 ```
 DRAFTS CREATED (review these before scheduling)
@@ -104,8 +104,8 @@ Once connected, use these tools to ground this skill in real LinkedIn data inste
 1. Call `get_me` first, always. Read the AI context for the pillars, topics, language, and any cadence signal, plus the account language. Use them as the planning inputs when the user has not supplied them.
 2. Fold in what already exists. Call `list_drafts(limit, cursor)` to pull the existing draft backlog and place those drafts into open calendar slots instead of inventing net-new topics. Call `list_posts(status="published", from, to)` over the last few weeks to see recent topics and avoid scheduling anything that repeats them.
 3. Build the 4-week grid as described above (pillar, format, topic, opening line, CTA per slot) and get the user to confirm it.
-4. **Write the full posts and create the drafts.** Once the grid is confirmed, for every non-wildcard slot write a complete, publish-ready post (real opening line, full body, CTA, in the user's voice from `get_me` and grounded with `search_inspiration` on the slot topic), then call `create_draft(content=the full post)`. Reuse existing backlog drafts from step 2 with `update_draft(id, content)` instead of duplicating them. Do NOT schedule anything yet. Keep the calendar in memory : map each slot to its draft id, content, and a review status.
-5. **Review, then schedule on approval.** Show the user the drafts (one at a time or in batches), let them edit any of them via `update_draft(id, content)`, and only call `schedule_draft(id, scheduled_for=the planned day and time)` once the user approves that specific draft. Scheduling is the definitive step. Report back the ids, statuses, and scheduled times, and keep the in-memory tracker current as drafts move from drafted to approved to scheduled. Never call `publish_draft` : publishing is irreversible and the calendar only needs scheduled drafts. If the user wants something live immediately, they must ask for it explicitly.
+4. **Write the full posts and create the drafts.** Once the grid is confirmed, for every non-wildcard slot write a complete, publish-ready post (real opening line, full body, CTA, in the user's voice from `get_me` and grounded with `search_inspiration` on the slot topic), then call `create_draft(content=the full post)`. Reuse existing backlog drafts from step 2 with `update_draft(id, content)` instead of duplicating them. Do NOT schedule anything yet. Track the calendar in this conversation : map each slot to its draft id, content, and a review status.
+5. **Review, then schedule on approval.** Show the user the drafts (one at a time or in batches), let them edit any of them via `update_draft(id, content)`, and only call `schedule_draft(id, scheduled_for=the planned day and time)` once the user approves that specific draft. Scheduling is the definitive step. Report back the ids, statuses, and scheduled times, and keep the tracker current as drafts move from drafted to approved to scheduled. Never call `publish_draft` : publishing is irreversible and the calendar only needs scheduled drafts. If the user wants something live immediately, they must ask for it explicitly.
 
 If a specific tool returns nothing (for example, an empty backlog), say so and continue with what the other tools return. The Taplio MCP itself is required (see the gate above) : never run this skill without it.
 

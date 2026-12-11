@@ -68,7 +68,7 @@ ROUTINE
 - Review the bench monthly : drop creators whose threads went quiet, promote from the reserve.
 
 WHERE TO KEEP THIS
-[assistant memory or notes, see below]
+[the user's notes or a custom list in Taplio Engage, see below]
 ```
 
 ## Rules
@@ -76,7 +76,7 @@ WHERE TO KEEP THIS
 - Mix tiers. A bench made only of 200K-follower names is a bench where nobody sees the user's comment.
 - Never put a direct competitor on the bench as a "reach target". Mark them "watch".
 - Prefer authors who reply to commenters (visible in the thread check) : that is where a comment becomes a relationship.
-- Only recommend creators you actually saw posting in the sample. No names from memory.
+- Only recommend creators you actually saw posting in the sample. No names from your own recall.
 - Label every number you could not verify "verify".
 
 ## Requires the Taplio MCP
@@ -91,7 +91,7 @@ Once connected, use these tools to ground this skill in real LinkedIn data inste
 4. Add peers outside the feeds with `search_inspiration(query="<core keyword>", max_days_old=14, min_comments=15, max_followers=<about 5x the user's followers>, lang="<language>", limit=50)`. These results include `author.followers_count`, so they also help calibrate tiers. Run a second pass with a different keyword from the `keywords` field of the AI context.
 5. Cluster by `author.profile_url`. Compute the scores. The MCP has no creator-level cadence or engagement-rate field : derive cadence from how many posts each author has in the sample and thread health from `metrics`.
 6. Optional thread check on the top candidates : `find_comments_to_reply(post_ids="<3 to 5 urns>", limit=30)` shows the comments under their latest posts, including `reply_count`, which hints at whether the author engages back. One upstream call per post, so keep it to a handful.
-7. Limitation to state honestly : the MCP cannot create or save a custom feed or list, and the personalized selection is picked by Taplio. Tell the user to save the watchlist in the assistant's memory or notes, and that Taplio Engage in-app lets them save these profiles as a custom list.
+7. Limitation to state honestly : the MCP cannot create or save a custom feed or list, and the personalized selection is picked by Taplio. Tell the user to save the watchlist in their own notes, and that Taplio Engage in-app lets them save these profiles as a custom list.
 
 ### The user does not have the Taplio MCP? Stop here.
 
