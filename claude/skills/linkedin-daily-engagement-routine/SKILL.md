@@ -11,7 +11,7 @@ Fifteen minutes a day, every day, beats one heroic hour on Sunday. This skill ru
 
 The user says "run my engagement routine", "do my daily comments", "engagement session", "let's do today's LinkedIn", or a scheduled task fires this skill.
 
-## Inputs to ask for (only if missing, and remember them for next time)
+## Inputs to ask for (only if missing)
 
 1. The default curated feed to work (from the Engagement Watchlist Builder, or pick one that matches the niche).
 2. The daily outbound cap (default 5 comments : 3 reach targets, 2 peers).

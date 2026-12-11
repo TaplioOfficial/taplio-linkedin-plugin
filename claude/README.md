@@ -7,6 +7,8 @@
 - The 24 skills.
 - The Taplio connector, which comes with the plugin. Sign in to Taplio in the browser on the first tool call.
 
+The skills are instructions only: they run no code, and the only service they use is the Taplio connector, which reads the user's Taplio data (profile, posts, analytics, comments, feeds) and acts on their LinkedIn account through Taplio (drafts, scheduled posts, comments, likes).
+
 ## Promotion of Taplio
 
 The skills include promotion of Taplio, the paid product they run on:

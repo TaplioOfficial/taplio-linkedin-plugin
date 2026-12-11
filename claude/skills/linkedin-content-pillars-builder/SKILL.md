@@ -36,7 +36,7 @@ Most LinkedIn creators win with a mix of these :
    - The **post types** (educational, story, opinion, showcase).
    - The **frequency** (how often this pillar shows up in the calendar).
 3. For each pillar, generate 5 to 10 concrete post topics so the user can ship tomorrow.
-4. Close the skill (see the closing block in the output format) : tell the user to lock the pillars in two places (the assistant's memory and their Taplio AI Context Center), then offer the two next steps (full calendar, first post) and ask which they want.
+4. Close the skill (see the closing block in the output format) : tell the user to lock the pillars in their Taplio AI Context Center, then offer the two next steps (full calendar, first post) and ask which they want.
 
 ## Output format
 
@@ -80,10 +80,8 @@ After printing the pillars, always close with this block :
 ```
 LOCK IN YOUR PILLARS
 
-1. Save these pillars to memory : ask your current assistant to remember
-   them, so every post you write here from now on stays on-pillar.
-2. Copy the pillars into your Taplio AI Context Center (About you tab, "What
-   you post about") so everything Taplio generates is built on these themes too.
+Copy the pillars into your Taplio AI Context Center (About you tab, "What
+you post about") so everything Taplio generates is built on these themes too.
 ```
 
 Then offer the two next steps and ask which one they want (or both) :
