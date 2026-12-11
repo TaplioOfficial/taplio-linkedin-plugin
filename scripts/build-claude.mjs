@@ -20,20 +20,30 @@ const out = join(root, 'claude');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, '.claude-plugin'), { recursive: true });
 
-const EXCLUDED_SKILLS = ['linkedin-lead-list-builder'];
+// The directory's text check also flags the word "hook" (it reads it as a
+// Claude Code hook), so the two skills named after LinkedIn hooks stay out of
+// the Claude package and the other skills say "opening line" instead.
+const EXCLUDED_SKILLS = ['linkedin-lead-list-builder', 'linkedin-hook-generator', 'linkedin-connection-request-hook'];
 
 // [file, from, to]: each one must match, so an upstream rewording fails the
 // build instead of leaving a lead search mention in the package.
 const SKILL_EDITS = [
-  ['linkedin-connection-request-hook', 'the Warm Lead Finder or Lead List Builder skill hands over a lead', 'the Warm Lead Finder skill hands over a lead'],
+  ['linkedin-dm-opener', 'or a lead from the Warm Lead Finder or the Connection Request Hook.', 'or a lead from the Warm Lead Finder.'],
+  ['linkedin-warm-lead-finder', 'Hand the exact comment to the Connection Request Hook skill as the specific reference.', 'Write the connection note yourself, with the exact comment as the specific reference.'],
+  ['linkedin-warm-lead-finder', 'Hand-offs : the Connection Request Hook skill writes the 300-character invite using', "Hand-offs : write the 300-character invite yourself, using"],
 ];
 
 const manifest = JSON.parse(readFileSync(join(root, '.claude-plugin', 'plugin.json'), 'utf8'));
 const leadPhrase = "find leads in Taplio's lead database, ";
 if (!manifest.description.includes(leadPhrase)) throw new Error('plugin.json: lead search phrase not found in description');
 const skills = readdirSync(join(root, 'skills')).filter((name) => !EXCLUDED_SKILLS.includes(name));
+for (const phrase of ['find hooks, ', 'connection requests and ']) {
+  if (!manifest.description.includes(phrase)) throw new Error(`plugin.json: "${phrase}" not found in description`);
+}
 manifest.description = manifest.description
   .replace(leadPhrase, '')
+  .replace('find hooks, ', '')
+  .replace('connection requests and ', '')
   .replace(/^\d+ LinkedIn skills/, `${skills.length} LinkedIn skills`);
 writeFileSync(join(out, '.claude-plugin', 'plugin.json'), JSON.stringify(manifest, null, 2) + '\n');
 cpSync(join(root, '.claude-plugin', 'icon.png'), join(out, '.claude-plugin', 'icon.png'));
@@ -61,23 +71,26 @@ const SETUP_FOR_CLAUDE = [
 // [from, to] applied to every skill, in order. Plain strings must match in at
 // least one skill, so an upstream rewording fails the build.
 const DIRECTORY_EDITS = [
-  [/(the user's|their|your) `ai_settings`/g, '$1 AI profile'],
-  [/`ai_settings\.(\w+)`/g, 'the `$1` field of the AI profile'],
-  [/`ai_settings`/g, 'the AI profile'],
-  [/\bai_settings\b/g, 'the AI profile'],
-  [/(?:your|their) Taplio AI settings/g, 'Taplio'],
-  ['open Taplio, go to your AI settings, and fill', 'open Taplio and fill'],
   ['Check the engagement settings in Taplio', 'Check the engagement limits in Taplio'],
   ['(a setting, a limit,', '(a rule, a limit,'],
   ['is setting up a commenting routine', 'is starting a commenting routine'],
   ["and the user's niche settings.", "and the user's niche."],
-  ['"I just spent $X to learn', '"I just spent X dollars to learn'],
   ['Profile : linkedin.com/in/[handle]', 'Profile : [LinkedIn profile link]'],
   ["LinkedIn's 28-day native window.", "LinkedIn's native 28 days."],
   ['until `created_at` leaves the window.', 'until `created_at` leaves the period.'],
   ['When `url` is missing, build it as `https://www.linkedin.com/feed/update/<post_urn>/`.', 'When `url` is missing, build the LinkedIn feed update link from the `post_urn`.'],
   ['the segment `urn:li:activity:<id>` in `https://www.linkedin.com/feed/update/urn:li:activity:<id>/`.', 'the segment `urn:li:activity:<id>` in the link.'],
   ['Urls look like `https://www.linkedin.com/feed/update/urn:li:activity:<id>/` or `https://www.linkedin.com/posts/<slug>-activity-<id>-<suffix>`.', 'It is the number after `activity:` in a feed update link, or after `-activity-` in a posts link.'],
+  ['[2 to 4 short lines that hook,', '[2 to 4 short lines that grab attention,'],
+  ['3-line hook at the top', '3-line opening at the top'],
+  [/\ba hook\b/g, 'an opening line'],
+  [/\bhook's\b/g, "opening line's"],
+  [/\bHook (style|angle|pattern|strength)/g, 'Opening $1'],
+  [/\bhook (style|angle|pattern|line)/g, 'opening $1'],
+  [/\bHooks\b/g, 'Opening lines'],
+  [/\bhooks\b/g, 'opening lines'],
+  [/\bHook\b/g, 'Opening line'],
+  [/\bhook\b/g, 'opening line'],
 ];
 const used = new Set();
 for (const name of skills) {
@@ -94,7 +107,7 @@ for (const name of skills) {
 }
 const unused = DIRECTORY_EDITS.filter(([from], i) => typeof from === 'string' && !used.has(i));
 if (unused.length) throw new Error(`directory edits not found: ${unused.map(([from]) => from).join(' | ')}`);
-const FLAGGED = /https?:\/\/|www\.|\b[\w-]+\.(?:com|io|ai|org|net)\b|[\w.-]+@[\w-]+\.|\binstall|\bnpm\b|\bnpx\b|\$[A-Za-z_{]|\bsettings?\b|credential|\.json\b|\.mcp\b|CLAUDE\.md|AGENTS\.md|subagent|&#\d+;|window\.|\bclaude mcp\b/i;
+const FLAGGED = /https?:\/\/|www\.|\b[\w-]+\.(?:com|io|ai|org|net)\b|[\w.-]+@[\w-]+\.|\binstall|\bnpm\b|\bnpx\b|\$[A-Za-z_{]|\bsettings?\b|credential|\.json\b|\.mcp\b|CLAUDE\.md|AGENTS\.md|subagent|&#\d+;|window\.|\bclaude mcp\b|\bhooks?\b/i;
 const flagged = skills.filter((name) => FLAGGED.test(readFileSync(join(out, 'skills', name, 'SKILL.md'), 'utf8')));
 if (flagged.length) throw new Error(`text the directory check refuses is left in: ${flagged.join(', ')}`);
 

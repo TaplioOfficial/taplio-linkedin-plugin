@@ -36,7 +36,7 @@ Use as anchors, not absolutes :
 
 1. Read the numbers and the trend.
 2. Spot the **2 to 3 patterns** that matter (not all 12 metrics).
-3. Look at top vs bottom posts : what do the winners share that the losers do not ? Format ? Topic ? Hook style ? Day of week ?
+3. Look at top vs bottom posts : what do the winners share that the losers do not ? Format ? Topic ? Opening style ? Day of week ?
 4. Tie the diagnosis to the user's stated goal :
    - If goal is **visibility** : focus on impressions and engagement rate.
    - If goal is **lead gen** : focus on profile visits to DM conversion.
@@ -102,13 +102,13 @@ GOAL ALIGNMENT
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing. This skill is fully MCP-powered : when connected, pull the numbers directly rather than asking the user to paste them. If the user has not given a date range, default to the last 30 days (from = today minus 30 days, to = today).
 
-1. **Always start with `get_me`.** Pull the user's AI profile and stated context so the diagnosis ties to their real goal, industry, and audience, not a generic creator.
+1. **Always start with `get_me`.** Pull the user's AI context and stated context so the diagnosis ties to their real goal, industry, and audience, not a generic creator.
 
 2. **Get the trend.** Call `get_analytics_overview(from, to)` for followers, impressions, and engagement over the period. This fills THE NUMBERS AT A GLANCE and the trend reads.
 
 3. **Get per-post numbers.** Call `get_post_analytics(from, to, limit=30)` for per-post impressions, likes, comments, and shares. Rank these to find the winners and the duds.
 
-4. **Map metrics back to content.** Call `list_posts(from, to)` (page with the cursor if needed) to tie each metric back to the actual post text and format. This powers the PATTERN MATCH : what the top posts share that the bottom posts do not (format, topic, hook style, day of week).
+4. **Map metrics back to content.** Call `list_posts(from, to)` (page with the cursor if needed) to tie each metric back to the actual post text and format. This powers the PATTERN MATCH : what the top posts share that the bottom posts do not (format, topic, opening style, day of week).
 
 5. **Run the diagnosis** as described above and return exactly 3 next actions. Do not make up numbers : if a tool returns nothing for a metric, say so rather than inventing it.
 

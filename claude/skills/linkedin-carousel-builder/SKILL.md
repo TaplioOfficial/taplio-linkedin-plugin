@@ -22,7 +22,7 @@ The user says "make a carousel about X", "turn this into slides", "I have a fram
 
 Always 3 zones :
 
-- **Cover slide (slide 1)** : the hook. One promise, one bold visual idea, no fluff.
+- **Cover slide (slide 1)** : the opening line. One promise, one bold visual idea, no fluff.
 - **Value slides (slides 2 to N-1)** : one idea per slide. Title + 1 to 3 short lines + optional micro-example.
 - **Closing slide (last slide)** : the CTA. Tell the reader exactly what to do.
 
@@ -57,7 +57,7 @@ Body : [why they should act]
 Visual idea : [arrow, button, profile photo, etc.]
 
 CAPTION (the LinkedIn post body that goes with the carousel) :
-[2 to 4 short lines that hook, set context, and tell people to swipe]
+[2 to 4 short lines that grab attention, set context, and tell people to swipe]
 ```
 
 ## Rules
@@ -74,7 +74,7 @@ CAPTION (the LinkedIn post body that goes with the carousel) :
 
 Once connected, use these tools to ground this skill in the user's real LinkedIn data instead of guessing.
 
-1. Call `get_me` first to read the user's AI profile (industry, role, language, target audience, topics). Tailor the carousel promise, slide voice, and language to this.
+1. Call `get_me` first to read the user's AI context (industry, role, language, target audience, topics). Tailor the carousel promise, slide voice, and language to this.
 2. Call `search_inspiration(query=topic, min_likes=500, lang=user language)` for proven carousel angles in the niche. Use them to sharpen the cover promise and the slide ordering. Note : the catalog returns post text, not slide images, so produce the slides themselves as text for the user's carousel tool.
 3. Save the caption (the LinkedIn post body that goes with the carousel) with `create_draft(content)`, then offer to call `schedule_draft(id, scheduled_for)` at a peak time, asking the user for timing. Never call `publish_draft` (publishes now, irreversible) without explicit user confirmation, and say so.
 

@@ -1,6 +1,6 @@
 ---
 name: "linkedin-post-performance-critic"
-description: "Cold-read a LinkedIn post draft and audit it across 6 dimensions (hook, structure, scannability, specificity, CTA, voice). Returns a score per dimension, the 2 most important fixes, and a rewrite of the weakest section. Use BEFORE publishing, when the user wants a sanity check from a critic that does not love everything they write. Requires the Taplio MCP, which reads the user's real voice, audience, and niche benchmarks to ground the audit instead of guessing."
+description: "Cold-read a LinkedIn post draft and audit it across 6 dimensions (opening line, structure, scannability, specificity, CTA, voice). Returns a score per dimension, the 2 most important fixes, and a rewrite of the weakest section. Use BEFORE publishing, when the user wants a sanity check from a critic that does not love everything they write. Requires the Taplio MCP, which reads the user's real voice, audience, and niche benchmarks to ground the audit instead of guessing."
 ---
 
 # LinkedIn Post Performance Critic
@@ -20,11 +20,11 @@ The user says "review this post before I publish", "is this good ?", "critique m
 
 ## The 6 audit dimensions
 
-1. **Hook** : do lines 1-2 stop the scroll alone, without context ?
+1. **Opening line** : do lines 1-2 stop the scroll alone, without context ?
 2. **Structure** : is the body scannable ? White space, one idea per line, no walls of text ?
 3. **Specificity** : real names, real numbers, real moments ? Or vague "businesses", "lots of growth", "many lessons" ?
 4. **Voice** : does it sound like the user, or like an LLM ? Cliché-flag : "delve, leverage, in today's fast-paced world".
-5. **Payoff** : does the body deliver on the hook's promise ?
+5. **Payoff** : does the body deliver on the opening line's promise ?
 6. **CTA** : does the closing earn the desired action, or default to "Thoughts ?".
 
 ## Process
@@ -40,7 +40,7 @@ The user says "review this post before I publish", "is this good ?", "critique m
 POST AUDIT
 
 SCORES
-- Hook : X/5 - [one-liner]
+- Opening line : X/5 - [one-liner]
 - Structure : X/5 - [one-liner]
 - Specificity : X/5 - [one-liner]
 - Voice : X/5 - [one-liner]
@@ -85,11 +85,11 @@ VERDICT
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
-1. **Always start with `get_me`.** Pull the user's AI profile (industry, role, language, target audience, topics, keywords). This is the bar : the rewrite must sound like this person and speak to this audience, not a generic creator. Use it to fill the Voice and Specificity dimensions with real context.
+1. **Always start with `get_me`.** Pull the user's AI context (industry, role, language, target audience, topics, keywords). This is the bar : the rewrite must sound like this person and speak to this audience, not a generic creator. Use it to fill the Voice and Specificity dimensions with real context.
 
 2. **Locate the draft.** If the post already lives in Taplio, call `get_draft(id)` to read the exact content. Otherwise the user pastes the draft directly. Do not invent a draft.
 
-3. **Benchmark the niche.** Call `search_inspiration(query=the post topic, min_likes=100, lang=the user's language)` to see what actually wins in this space. Check that the returned posts are on the same topic as the draft before using them. If most are off-topic, retry once with a shorter query made of the draft's 2 or 3 core terms ; if they are still off-topic, say in one sentence that no comparable posts were found and score without a benchmark. Use the on-topic posts to calibrate the Hook and Structure scores against proven winners, not against generic advice, and cite 1 or 2 of them (author's hook, likes, comments) where they inform a score. Pull concrete patterns (hook style, length, formatting) into the audit.
+3. **Benchmark the niche.** Call `search_inspiration(query=the post topic, min_likes=100, lang=the user's language)` to see what actually wins in this space. Check that the returned posts are on the same topic as the draft before using them. If most are off-topic, retry once with a shorter query made of the draft's 2 or 3 core terms ; if they are still off-topic, say in one sentence that no comparable posts were found and score without a benchmark. Use the on-topic posts to calibrate the Opening line and Structure scores against proven winners, not against generic advice, and cite 1 or 2 of them (author's opening line, likes, comments) where they inform a score. Pull concrete patterns (opening style, length, formatting) into the audit.
 
 4. **Run the 6-dimension audit** as described above, now anchored to the real voice, audience, and niche benchmarks.
 

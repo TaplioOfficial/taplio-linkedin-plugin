@@ -14,7 +14,7 @@
     },
     "linkedin-content-pillars-builder": {
       "description": "Define 3 to 5 LinkedIn content pillars consistent with the user's positioning, plus 5 to 10 post topics for each. Use when the user's content feels random and they want a system. With the Taplio MCP server connected it grounds the pillars in which of the user's own themes already perform and in high-performing posts from their niche ; without it, it works from the user's expertise, audience, and any past posts they paste.",
-      "fallback": "ask for the inputs listed under \"Inputs to ask for\" and, if they have them, their last 10 to 20 posts with rough engagement. Mark each pillar as a new bet unless the pasted posts show it already performs, and leave out the Taplio AI settings line of the closing block."
+      "fallback": "ask for the inputs listed under \"Inputs to ask for\" and, if they have them, their last 10 to 20 posts with rough engagement. Mark each pillar as a new bet unless the pasted posts show it already performs, and leave out the Taplio AI Context Center line of the closing block."
     },
     "linkedin-viral-post-analyzer": {
       "description": "Decode why a specific LinkedIn post performed unusually well : hook, structure, format, emotional triggers, timing, and audience match, then a reusable template the user can apply to their own content. Use when the user pastes a high-performing post they want to learn from, or wants to study what wins in their niche. With the Taplio MCP server connected it can source high-engagement posts to study and pull the numbers of the user's own posts ; without it, it analyzes the post the user pastes.",

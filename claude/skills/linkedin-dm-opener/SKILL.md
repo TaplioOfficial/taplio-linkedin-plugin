@@ -13,7 +13,7 @@ The user says "they accepted, now what", "write the follow-up DM", "first messag
 
 ## Inputs to ask for (only if missing)
 
-1. The new connection : name, role, company, or a lead from the Warm Lead Finder or the Connection Request Hook.
+1. The new connection : name, role, company, or a lead from the Warm Lead Finder.
 2. How the connection happened (their comment on the user's post, the user's comment on theirs, an event, cold).
 3. The desired outcome :
    - **Build relationship** (default : slow burn, no agenda).
@@ -83,7 +83,7 @@ WHAT NOT TO DO
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
-1. Call `get_me` first. Read the AI profile (industry, role, language, target audience, topics, description) so the DM matches the user's voice and language.
+1. Call `get_me` first. Read the AI context (industry, role, language, target audience, topics, description) so the DM matches the user's voice and language.
 2. If the connection started from **their comment on the user's post**, pull the exact words : `find_posts_to_comment(source="my_posts", limit=10)` for the recent posts, then `find_comments_to_reply(post_ids="<3 to 5 urns>", limit=100)`. Match the person on `commenter.name` or `commenter.linkedin_url`, read their `text`, and use it as the reference. Only comments the user has not answered yet come back ; if they already replied, ask for the comment.
 3. If it started from **the user's comment on their post**, recall it with `list_comment_drafts(status="posted", limit=50)` : the `content` the user posted and the `post_urn` it went under. Reference that exchange.
 4. If the user wants to mention **something the person published recently**, try `search_inspiration(query="<their name or a distinctive topic>", max_days_old=30, min_likes=0, min_char_count=0, limit=10)` and match on `author.name`. If nothing matches, ask the user to paste the post.

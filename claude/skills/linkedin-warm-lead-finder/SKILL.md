@@ -37,7 +37,7 @@ Score each commenter on 4 signals, 10 points max.
 4. Score every commenter. Merge duplicates across posts (same `linkedin_url`).
 5. For each hot or warm lead, write the reply to their comment (specific, no pitch, one question that invites them to say more) and pick the next step :
    - **Reply only** : warm, not yet a conversation.
-   - **Reply + connection request** : hot, not connected. Hand the exact comment to the Connection Request Hook skill as the specific reference.
+   - **Reply + connection request** : hot, not connected. Write the connection note yourself, with the exact comment as the specific reference.
    - **Reply + DM** : hot and already connected, or they explicitly asked for something. Hand to the DM Opener skill.
 6. Present the ranked list. On approval, save and schedule the replies.
 
@@ -82,12 +82,12 @@ Say "save replies" to draft and schedule the replies above, or "invite 1" to wri
 
 Once connected, use these tools to ground this skill in real LinkedIn data instead of guessing.
 
-1. Call `get_me` first. Read the `target_audience` field of the AI profile, `industry`, `role`, `description`, and `language` : this is the fit filter and the voice of the replies. Note `username` to recognize the user's own posts.
+1. Call `get_me` first. Read the `target_audience` field of the AI context, `industry`, `role`, `description`, and `language` : this is the fit filter and the voice of the replies. Note `username` to recognize the user's own posts.
 2. List the user's posts with `find_posts_to_comment(source="my_posts", limit=25)` (use `cursor` for more). Each item has the `post_urn`, `text`, `posted_at`, and `metrics.comments`. Keep the ones with comments in the window, ranked by comment count. To see which posts drew the most comments over up to 90 days, `get_post_analytics(from, to, limit=100)` gives per-post comment counts.
 3. Pull the commenters with `find_comments_to_reply(post_ids="<urn1>,<urn2>,<urn3>", limit=100)`, 3 to 5 posts per call (each post costs one upstream call). Each comment returns `commenter` (name, headline, linkedin_url, urn), `text`, `posted_at`, `reply_count`, and `pinned`. Only comments the user has not answered yet come back : say so in the report. Do not use the `url` parameter (Enterprise plan only).
 4. Score, merge duplicates on `commenter.linkedin_url`, and build the list per the output format.
 5. When the user says save replies, call `create_comment_draft(post_urn, content, comment_id="<comment_urn>")` for each approved reply, then, on an explicit go, `commit_comment_draft(id)` once per draft. Each commit SCHEDULES the reply (status `pending`, `scheduled_for` returned) : quote the time, never say it is posted, never commit twice. Confirm later with `get_comment_draft(id)`. With the same go, a like on the lead's comment (`like_post(post_urn="<comment_urn>")`, Growth plan or above) is a light first touch : it is queued, not sent, so quote `scheduled_for` and confirm with `get_post_like`.
-6. Hand-offs : the Connection Request Hook skill writes the 300-character invite using the lead's comment as the reference ; the DM Opener skill writes the first message for leads already connected. The MCP cannot send DMs, and invites with a note are sent by the user on LinkedIn. It can queue a plain invitation without a note (`send_connection_request(username)`, Enterprise plan only), but only after the user explicitly confirms each person, and after checking `list_connection_requests` so nobody gets a second request.
+6. Hand-offs : write the 300-character invite yourself, using the lead's comment as the reference ; the DM Opener skill writes the first message for leads already connected. The MCP cannot send DMs, and invites with a note are sent by the user on LinkedIn. It can queue a plain invitation without a note (`send_connection_request(username)`, Enterprise plan only), but only after the user explicitly confirms each person, and after checking `list_connection_requests` so nobody gets a second request.
 
 ### The user does not have the Taplio MCP? Stop here.
 

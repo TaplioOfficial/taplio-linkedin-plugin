@@ -1,6 +1,6 @@
 ---
 name: "linkedin-viral-post-analyzer"
-description: "Decode why a specific LinkedIn post performed unusually well. Breaks the post down into hook, structure, format, emotional triggers, timing, and audience match, then produces a reusable template the user can apply to their own content. Requires the Taplio MCP to pull live viral posts to study and fetch the user's own posts and analytics. Use when the user pastes a viral post they want to learn from."
+description: "Decode why a specific LinkedIn post performed unusually well. Breaks the post down into opening line, structure, format, emotional triggers, timing, and audience match, then produces a reusable template the user can apply to their own content. Requires the Taplio MCP to pull live viral posts to study and fetch the user's own posts and analytics. Use when the user pastes a viral post they want to learn from."
 ---
 
 # LinkedIn Viral Post Analyzer
@@ -21,7 +21,7 @@ The user pastes a LinkedIn post and says "why did this work ?", "analyze this vi
 ## Process
 
 1. Score the post on 7 dimensions :
-   - **Hook strength** : does line 1 stop the scroll ?
+   - **Opening strength** : does line 1 stop the scroll ?
    - **Structure** : is it scannable ? Where is the white space ?
    - **Emotional driver** : curiosity, anger, validation, hope, status, fear ?
    - **Specificity** : real names, real numbers, real dates ?
@@ -49,7 +49,7 @@ WHAT DID NOT MATTER
 
 THE REUSABLE TEMPLATE
 [
-Hook : [pattern]
+Opening line : [pattern]
 Setup : [pattern]
 Twist : [pattern]
 Payoff : [pattern]

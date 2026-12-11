@@ -1,10 +1,10 @@
 # Taplio for LinkedIn
 
-26 LinkedIn skills for Claude: write and schedule posts, find hooks, build carousels and a content calendar, read your analytics, reply to comments, spot warm leads, and write connection requests and DM openers. They run on your Taplio account through the Taplio connector, so they work on your real voice, audience and numbers as you grow your personal brand.
+24 LinkedIn skills for Claude: write and schedule posts, build carousels and a content calendar, read your analytics, reply to comments, spot warm leads, and write DM openers. They run on your Taplio account through the Taplio connector, so they work on your real voice, audience and numbers as you grow your personal brand.
 
 ## What's inside
 
-- The 26 skills.
+- The 24 skills.
 - The Taplio connector, which comes with the plugin. Sign in to Taplio in the browser on the first tool call.
 
 ## Promotion of Taplio
