@@ -1,5 +1,6 @@
 {
   "name": "taplio",
+  "displayName": "Taplio for LinkedIn",
   "description": "Run your LinkedIn from Cursor: 27 skills plus the Taplio MCP server to write, schedule and analyze LinkedIn posts, search Taplio's lead database for prospects, find inspiration, comment, like and connect through your Taplio account.",
   "version": "2.2.1",
   "author": {
